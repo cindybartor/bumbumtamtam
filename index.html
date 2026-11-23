@@ -248,7 +248,7 @@ footer{background:var(--negro);color:var(--hueso);padding:32px var(--gut) calc(2
   .bajar .ball-spot{width:64px}
   .ir{width:68px;height:68px}
   .mini-merch{width:190px}
-  .matches{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));width:calc(100% - 340px)}
+  .matches{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));width:calc(100% - 340px)}
   .match{padding:20px}
   .match-top{font-size:14px;margin-bottom:18px}
   .team b{font-size:16px}
@@ -305,7 +305,7 @@ footer{background:var(--negro);color:var(--hueso);padding:32px var(--gut) calc(2
 
         <a class="hero-card" href="#ultimos">
           <span class="thumb"><img src="img/jugador-15.webp" alt="" width="600" height="917"></span>
-          <p><b>Dos jornadas, dos plenos</b>Mira cómo nos fue en la arena</p>
+          <p><b>Tres jornadas, tres plenos</b>Mira cómo nos fue en la arena</p>
           <span class="flecha"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
         </a>
 
@@ -337,10 +337,19 @@ footer{background:var(--negro);color:var(--hueso);padding:32px var(--gut) calc(2
   <div class="wrap">
     <span class="eyebrow">Últimos partidos</span>
     <h2>Lo que pasó en la arena</h2>
-    <p class="lead">Dos jornadas en la Liga de Equipos, dos plenos. Seguimos sin pedir permiso.</p>
+    <p class="lead">Tres jornadas en la Liga de Equipos, tres plenos. Seguimos sin pedir permiso.</p>
 
     <div class="matches">
       <!-- partido por equipos: cada fila es un juego, primero nuestro marcador. El más reciente primero -->
+      <article class="match">
+        <div class="match-top"><span>21 nov</span><span class="badge win">Ganado 4-0</span></div>
+        <p class="match-vs"><b>Bumbum Tamtam</b> vs <b>Fantasy</b></p>
+        <div class="team"><b>Mixto</b><div class="sets"><span class="w">9</span><span>0</span></div></div>
+        <div class="team"><b>Femenino</b><div class="sets"><span class="w">9</span><span>0</span></div></div>
+        <div class="team"><b>Masculino</b><div class="sets"><span class="w">9</span><span>6</span></div></div>
+        <div class="team"><b>Mixto</b><div class="sets"><span class="w">9</span><span>4</span></div></div>
+        <p class="match-foot">Liga de Equipos · Grupo B<br>Tres de tres. Y dos 9-0 más para la colección.</p>
+      </article>
       <article class="match">
         <div class="match-top"><span>14 nov</span><span class="badge win">Ganado 4-0</span></div>
         <p class="match-vs"><b>Bumbum Tamtam</b> vs <b>Unificado</b></p>
@@ -493,8 +502,7 @@ footer{background:var(--negro);color:var(--hueso);padding:32px var(--gut) calc(2
 /* ---------- Próximos partidos ---------- */
 // Sin fecha/hora/lugar todavía → se muestra "Por confirmar". mapa: búsqueda en Google Maps.
 const partidos = [
-  { dia:"Sáb", num:21, mes:"nov", titulo:"vs Fantasy", tipo:"Fase de grupos", hora:"11:00", tag:"Grupo B · 21 nov" },
-  { dia:"Sáb·Dom", num:"5-6", mes:"dic", titulo:"Fase final", tipo:"Si pasamos de grupo (pasamos), nos vemos aquí", lugar:"Playa Muchavista", mapa:"Playa Muchavista, El Campello", tag:"Liga de Equipos · 5 y 6 dic" }
+  { dia:"Sáb·Dom", num:"5-6", mes:"dic", titulo:"Fase final", tipo:"Tres de tres en el Grupo B. Nos vemos aquí", lugar:"Playa Muchavista", mapa:"Playa Muchavista, El Campello", tag:"Liga de Equipos · 5 y 6 dic" }
 ];
 const datesEl = document.getElementById("dates");
 const $ = id => document.getElementById(id);
