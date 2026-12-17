@@ -64,7 +64,7 @@ h2{font-size:clamp(40px,11vw,76px);font-weight:800;line-height:.92;letter-spacin
 .hero-card:hover{transform:translateY(-2px)}
 .hero-card .thumb{flex:0 0 76px;height:76px;border-radius:14px;background:var(--pino);overflow:hidden;display:flex;justify-content:center;align-items:flex-start}
 .hero-card .thumb img{width:70%;margin-top:6px}
-.hero-card .thumb.copa img{width:100%;height:100%;margin:0;object-fit:cover;object-position:45% 50%}
+.hero-card .thumb.copa img{width:100%;height:100%;margin:0;object-fit:cover;object-position:50% 45%}
 .hero-card p{flex:1;font-size:14px;line-height:1.35}
 .hero-card p b{display:block;font-size:16px}
 .flecha{flex:0 0 40px;height:40px;border-radius:50%;background:var(--lima);display:grid;place-items:center;align-self:flex-start}
@@ -190,10 +190,17 @@ h2{font-size:clamp(40px,11vw,76px);font-weight:800;line-height:.92;letter-spacin
 .campeones h2 .lima{color:var(--lima)}
 .campeones .lead{color:var(--crema)}
 .copa-tag{display:inline-flex;align-items:center;gap:8px;margin-top:18px;background:var(--lima);color:var(--negro);font-size:13px;font-weight:600;padding:6px 14px;border-radius:99px}
-.copa-fotos{position:relative;margin-top:32px;padding-bottom:22%}
-.copa-fotos img{display:block;width:100%;border-radius:var(--r)}
-.copa-fotos .f1{width:88%;transform:rotate(-2deg)}
-.copa-fotos .f2{position:absolute;right:0;bottom:0;width:52%;transform:rotate(4deg);border:6px solid var(--hueso);border-radius:calc(var(--r) + 4px)}
+.copa-fotos{position:relative;margin-top:32px;padding-bottom:14%}
+.copa-fotos .f1,.copa-fotos .f2{display:block;border-radius:var(--r)}
+.copa-fotos .f1{width:66%;transform:rotate(-2deg)}
+.copa-fotos .f2{position:absolute;right:0;bottom:0;width:44%;aspect-ratio:9/16;object-fit:cover;transform:rotate(4deg);border:6px solid var(--hueso);border-radius:calc(var(--r) + 4px);background:var(--negro)}
+.galeria{grid-column:1/-1;margin-top:40px}
+.galeria h3{font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--lima);margin-bottom:14px}
+.tira{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);margin:0 calc(var(--gut) * -1);padding:0 var(--gut) 8px;scrollbar-width:none}
+.tira::-webkit-scrollbar{display:none}
+.tira figure{flex:0 0 auto;margin:0;scroll-snap-align:start}
+.tira img{display:block;height:240px;width:auto;border-radius:18px}
+.tira figcaption{font-size:13px;color:var(--crema);margin-top:8px}
 .copa-sello{position:absolute;z-index:2;left:62%;top:-18px;width:84px;aspect-ratio:1;border-radius:50%;background:var(--lima);color:var(--negro);display:grid;place-items:center;text-align:center;font-weight:800;font-size:12px;line-height:1.05;text-transform:uppercase;letter-spacing:.03em;border:2px solid var(--negro);box-shadow:3px 3px 0 var(--negro);transform:rotate(10deg)}
 .copa-sello b{display:block;font-size:26px}
 
@@ -258,6 +265,9 @@ footer{background:var(--negro);color:var(--hueso);padding:32px var(--gut) calc(2
   .campeones-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:center}
   .copa-fotos{margin-top:0}
   .copa-sello{width:110px;font-size:14px}
+  .galeria{margin-top:72px}
+  .tira{margin:0;padding:0;overflow:visible}
+  .tira img{height:300px}
   .copa-sello b{font-size:34px}
   /* la foto cabe entera en pantalla para que se vea la bola llegar a la raqueta */
   .frase{padding-top:56px;padding-bottom:56px}
@@ -303,7 +313,7 @@ footer{background:var(--negro);color:var(--hueso);padding:32px var(--gut) calc(2
         <p class="hero-sub">Equipo de beach tennis de Alicante, campeón de la Liga por Equipos. Jugamos en serio, nos reímos más.</p>
 
         <a class="hero-card" href="#campeones">
-          <span class="thumb copa"><img src="img/campeones-700.webp" alt="" width="700" height="525"></span>
+          <span class="thumb copa"><img src="img/copa-700.webp" alt="" width="700" height="933"></span>
           <p><b>Campeones de la Liga 🏆</b>Mira la copa y cómo llegamos</p>
           <span class="flecha"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
         </a>
@@ -341,9 +351,17 @@ footer{background:var(--negro);color:var(--hueso);padding:32px var(--gut) calc(2
       <span class="copa-tag">🏆 Liga por Equipos · 6 dic 2026</span>
     </div>
     <div class="copa-fotos">
-      <img class="f1" src="img/campeones-700.webp" srcset="img/campeones-700.webp 700w, img/campeones-1200.webp 1200w" sizes="(min-width:760px) 620px, 90vw" alt="El equipo Bumbum Tamtam celebrando con el trofeo de campeones de la Liga por Equipos" width="1200" height="900" loading="lazy">
-      <img class="f2" src="img/campeones-grupo.webp" alt="Los cinco jugadores de Bumbum Tamtam posando con el trofeo" width="900" height="775" loading="lazy">
+      <img class="f1" src="img/copa-700.webp" srcset="img/copa-700.webp 700w, img/copa-1200.webp 1200w" sizes="(min-width:760px) 420px, 66vw" alt="Los cinco jugadores de Bumbum Tamtam sujetando juntos el trofeo de la Liga por Equipos" width="1200" height="1600" loading="lazy">
+      <video class="f2" id="copa-video" src="img/copa-loop.mp4" poster="img/copa-poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo: el equipo levanta el trofeo y lo celebra"></video>
       <span class="copa-sello" aria-hidden="true"><span><b>#1</b>Liga 2026</span></span>
+    </div>
+    <div class="galeria">
+      <h3>Fotos de la temporada</h3>
+      <div class="tira">
+        <figure><img src="img/arena-jorge-kaue.webp" alt="Jorge y Kaue chocando la mano en mitad de un partido en la arena" width="720" height="720" loading="lazy"><figcaption>Jorge y Kaue, choca esos cinco</figcaption></figure>
+        <figure><img src="img/arena-cindy-maria.webp" alt="Cindy y María jugando en la playa al atardecer" width="640" height="800" loading="lazy"><figcaption>Cindy y María, entreno al atardecer</figcaption></figure>
+        <figure><img src="img/campeones-grupo.webp" alt="Los cinco jugadores de Bumbum Tamtam posando con el trofeo" width="900" height="775" loading="lazy"><figcaption>La noche de la copa</figcaption></figure>
+      </div>
     </div>
   </div>
 </section>
@@ -498,6 +516,7 @@ footer{background:var(--negro);color:var(--hueso);padding:32px var(--gut) calc(2
 
 <script>
 const $ = id => document.getElementById(id);
+if (matchMedia("(prefers-reduced-motion: reduce)").matches) { const v = $("copa-video"); v.removeAttribute("autoplay"); v.pause(); v.controls = true; }
 
 /* ---------- El equipo ---------- */
 // las caras entran al llegar al 80% de la pantalla (se comprueba en cada scroll)
