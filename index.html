@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bumbum Tamtam · Beach Tennis</title>
-<meta name="description" content="Equipo Bumbum Tamtam: beach tennis, arena y cero vergüenza.">
+<title>Bumbum Tamtam · Campeones de la Liga por Equipos · Beach Tennis Alicante</title>
+<meta name="description" content="Bumbum Tamtam, campeones de la Liga por Equipos 2026 de beach tennis en Alicante. Arena y cero vergüenza.">
 <meta name="theme-color" content="#0C3B17">
 <link rel="icon" href="img/logo-sm.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -64,15 +64,17 @@ h2{font-size:clamp(40px,11vw,76px);font-weight:800;line-height:.92;letter-spacin
 .hero-card:hover{transform:translateY(-2px)}
 .hero-card .thumb{flex:0 0 76px;height:76px;border-radius:14px;background:var(--pino);overflow:hidden;display:flex;justify-content:center;align-items:flex-start}
 .hero-card .thumb img{width:70%;margin-top:6px}
+.hero-card .thumb.copa img{width:100%;height:100%;margin:0;object-fit:cover;object-position:45% 50%}
 .hero-card p{flex:1;font-size:14px;line-height:1.35}
 .hero-card p b{display:block;font-size:16px}
 .flecha{flex:0 0 40px;height:40px;border-radius:50%;background:var(--lima);display:grid;place-items:center;align-self:flex-start}
 .flecha svg{width:18px;height:18px}
 
-.hero-stats{display:flex;align-items:center;gap:14px;margin-top:22px;padding-top:20px;border-top:1px solid rgba(0,0,0,.15)}
+.hero-stats small{white-space:nowrap}
+.hero-stats{display:flex;align-items:center;gap:12px;margin-top:22px;padding-top:20px;border-top:1px solid rgba(0,0,0,.15)}
 .hero-stats strong{font-size:44px;font-weight:600;line-height:1;letter-spacing:-.03em}
 .avatares{display:flex}
-.avatares span{width:40px;height:40px;border-radius:50%;border:2px solid var(--hueso);margin-left:-10px;overflow:hidden;display:flex;justify-content:center;align-items:flex-start}
+.avatares span{width:40px;height:40px;border-radius:50%;border:2px solid var(--hueso);margin-left:-13px;overflow:hidden;display:flex;justify-content:center;align-items:flex-start}
 .avatares span:first-child{margin-left:0}
 .avatares span:nth-child(1){background:var(--lima)}.avatares span:nth-child(2){background:var(--crema)}
 .avatares span:nth-child(3){background:var(--pino)}.avatares span:nth-child(4){background:#d9d97a}
@@ -148,7 +150,7 @@ h2{font-size:clamp(40px,11vw,76px);font-weight:800;line-height:.92;letter-spacin
 /* ---------- El equipo ---------- */
 .equipo{background-color:var(--hueso);background-image:linear-gradient(rgba(12,59,23,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(12,59,23,.06) 1px,transparent 1px);background-size:28px 28px}
 .equipo-grid{display:grid;gap:36px}
-.collage{position:relative;width:100%;max-width:440px;aspect-ratio:1/1.15;margin:0 auto}
+.collage{position:relative;width:100%;max-width:440px;aspect-ratio:1/1.5;margin:0 auto}
 /* entrada con rebote escalonado (clase .in vía IntersectionObserver) */
 .miembro{position:absolute;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;opacity:0;transform:rotate(var(--r)) scale(.3);transition:transform .8s cubic-bezier(.34,1.56,.64,1) calc(var(--i) * .13s),opacity .4s calc(var(--i) * .13s)}
 .collage.in .miembro{opacity:1;transform:rotate(var(--r)) scale(1)}
@@ -182,24 +184,18 @@ h2{font-size:clamp(40px,11vw,76px);font-weight:800;line-height:.92;letter-spacin
 .price{font-family:"Doto",monospace;font-weight:800;font-size:28px}
 .merch .btn{width:100%;margin-top:18px}
 
-/* ---------- Próximos partidos ---------- */
-.proximos{background:var(--hueso)}
-.dates{display:flex;gap:8px;overflow-x:auto;margin:28px calc(var(--gut) * -1) 0;padding:4px var(--gut) 8px;scrollbar-width:none}
-.dates::-webkit-scrollbar{display:none}
-.date{flex:0 0 76px;height:92px;border-radius:99px;border:1.5px solid var(--negro);background:transparent;font-family:inherit;color:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;transition:background .2s,color .2s}
-.date span{font-size:12px;white-space:nowrap}
-.date strong{font-size:24px;font-weight:800;line-height:1}
-.date[aria-selected="true"]{background:var(--pino);color:var(--lima);border-color:var(--pino)}
-.next-card{margin-top:14px;background:var(--pino);color:var(--hueso);border-radius:var(--r);padding:22px}
-.next-card .tag{display:inline-block;background:var(--lima);color:var(--negro);font-size:13px;font-weight:600;padding:5px 12px;border-radius:99px}
-.next-card h3{font-size:30px;font-weight:800;line-height:1;margin:16px 0 4px;letter-spacing:-.02em}
-.next-card .vs{color:var(--crema);font-size:15px}
-.next-meta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0;padding-top:18px;border-top:1.5px dashed rgba(242,243,236,.3)}
-.next-meta small{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--crema);opacity:.7}
-.next-meta b{font-family:"Doto",monospace;font-weight:800;font-size:26px;color:var(--lima)}
-.next-meta b.txt{font-family:inherit;font-size:16px;font-weight:600;color:var(--hueso)}
-.next-card .btn{width:100%}
-.btn[hidden]{display:none}
+/* ---------- Campeones ---------- */
+.campeones{background:var(--pino);color:var(--hueso);overflow:hidden}
+.campeones .eyebrow{border-color:var(--lima);color:var(--lima)}
+.campeones h2 .lima{color:var(--lima)}
+.campeones .lead{color:var(--crema)}
+.copa-tag{display:inline-flex;align-items:center;gap:8px;margin-top:18px;background:var(--lima);color:var(--negro);font-size:13px;font-weight:600;padding:6px 14px;border-radius:99px}
+.copa-fotos{position:relative;margin-top:32px;padding-bottom:22%}
+.copa-fotos img{display:block;width:100%;border-radius:var(--r)}
+.copa-fotos .f1{width:88%;transform:rotate(-2deg)}
+.copa-fotos .f2{position:absolute;right:0;bottom:0;width:52%;transform:rotate(4deg);border:6px solid var(--hueso);border-radius:calc(var(--r) + 4px)}
+.copa-sello{position:absolute;z-index:2;left:62%;top:-18px;width:84px;aspect-ratio:1;border-radius:50%;background:var(--lima);color:var(--negro);display:grid;place-items:center;text-align:center;font-weight:800;font-size:12px;line-height:1.05;text-transform:uppercase;letter-spacing:.03em;border:2px solid var(--negro);box-shadow:3px 3px 0 var(--negro);transform:rotate(10deg)}
+.copa-sello b{display:block;font-size:26px}
 
 /* ---------- Frase ---------- */
 .frase{background:var(--pino);color:var(--hueso);padding-top:72px;padding-bottom:72px}
@@ -259,7 +255,10 @@ footer{background:var(--negro);color:var(--hueso);padding:32px var(--gut) calc(2
   .equipo-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:56px}
   .collage{max-width:520px}
   .merch .btn{width:auto}
-  .next-card{max-width:520px}
+  .campeones-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:center}
+  .copa-fotos{margin-top:0}
+  .copa-sello{width:110px;font-size:14px}
+  .copa-sello b{font-size:34px}
   /* la foto cabe entera en pantalla para que se vea la bola llegar a la raqueta */
   .frase{padding-top:56px;padding-bottom:56px}
   .frase-grid{grid-template-columns:auto minmax(0,1fr);gap:72px}
@@ -298,21 +297,21 @@ footer{background:var(--negro);color:var(--hueso);padding:32px var(--gut) calc(2
       <div class="hero-copy">
         <h1>
           <span>Mucha arena,</span>
-          <span class="h1-fila"><span class="lima">cero</span><span class="mini">Equipo de beach tennis en la Liga de Equipos. Jugamos en serio, nos reímos más.</span></span>
+          <span class="h1-fila"><span class="lima">cero</span><span class="mini">Equipo de beach tennis de Alicante, campeón de la Liga por Equipos. Jugamos en serio, nos reímos más.</span></span>
           <span>vergüenza.</span>
         </h1>
-        <p class="hero-sub">Equipo de beach tennis en la Liga de Equipos. Jugamos en serio, nos reímos más.</p>
+        <p class="hero-sub">Equipo de beach tennis de Alicante, campeón de la Liga por Equipos. Jugamos en serio, nos reímos más.</p>
 
-        <a class="hero-card" href="#ultimos">
-          <span class="thumb"><img src="img/jugador-15.webp" alt="" width="600" height="917"></span>
-          <p><b>Tres jornadas, tres plenos</b>Mira cómo nos fue en la arena</p>
+        <a class="hero-card" href="#campeones">
+          <span class="thumb copa"><img src="img/campeones-700.webp" alt="" width="700" height="525"></span>
+          <p><b>Campeones de la Liga 🏆</b>Mira la copa y cómo llegamos</p>
           <span class="flecha"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
         </a>
 
         <div class="hero-stats">
           <strong>+30</strong>
           <div class="avatares" aria-hidden="true">
-            <span><img src="img/cara-jorge.webp" alt=""></span><span><img src="img/cara-cindy.webp" alt=""></span><span><img src="img/cara-david.webp" alt=""></span><span><img src="img/cara-maria.webp" alt=""></span>
+            <span><img src="img/cara-jorge.webp" alt=""></span><span><img src="img/cara-cindy.webp" alt=""></span><span><img src="img/cara-david.webp" alt=""></span><span><img src="img/cara-maria.webp" alt=""></span><span><img src="img/cara-kaue.webp" alt=""></span>
           </div>
           <small>partidos jugados<br>y contando</small>
         </div>
@@ -320,7 +319,7 @@ footer{background:var(--negro);color:var(--hueso);padding:32px var(--gut) calc(2
 
       <div class="marco">
         <img src="img/hero-equipo-700.webp" srcset="img/hero-equipo-700.webp 700w, img/hero-equipo-1200.webp 1200w" sizes="(min-width:760px) 600px, 100vw" alt="El equipo Bumbum Tamtam en la playa al atardecer" width="1200" height="1200" fetchpriority="high">
-        <div class="notch n-tr"><a class="ir" href="#proximos" aria-label="Próximo partido"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+        <div class="notch n-tr"><a class="ir" href="#campeones" aria-label="Campeones de la Liga"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
         <div class="notch n-br"><a class="mini-merch" href="#merch"><img src="img/camiseta.webp" alt="" width="900" height="900"><span><b>Merch</b>Desde 20€</span></a></div>
         <div class="notch n-bl"><a class="bajar" href="#ultimos" aria-label="Bajar"><span class="ball-spot" id="ball-start"></span><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"><path d="m6 6 6 6 6-6M6 12l6 6 6-6"/></svg></a></div>
         <div class="sello" aria-hidden="true">
@@ -332,12 +331,29 @@ footer{background:var(--negro);color:var(--hueso);padding:32px var(--gut) calc(2
   </div>
 </section>
 
+<!-- 01b · Campeones -->
+<section class="campeones" id="campeones">
+  <div class="wrap campeones-grid">
+    <div>
+      <span class="eyebrow">Campeones</span>
+      <h2>La copa duerme en <span class="lima">casa</span></h2>
+      <p class="lead">Ganamos la Liga por Equipos de Acqua Beach Tennis Alicante. Tres plenos en el grupo, fase final en Muchavista y trofeo para el bumbum.</p>
+      <span class="copa-tag">🏆 Liga por Equipos · 6 dic 2026</span>
+    </div>
+    <div class="copa-fotos">
+      <img class="f1" src="img/campeones-700.webp" srcset="img/campeones-700.webp 700w, img/campeones-1200.webp 1200w" sizes="(min-width:760px) 620px, 90vw" alt="El equipo Bumbum Tamtam celebrando con el trofeo de campeones de la Liga por Equipos" width="1200" height="900" loading="lazy">
+      <img class="f2" src="img/campeones-grupo.webp" alt="Los cinco jugadores de Bumbum Tamtam posando con el trofeo" width="900" height="775" loading="lazy">
+      <span class="copa-sello" aria-hidden="true"><span><b>#1</b>Liga 2026</span></span>
+    </div>
+  </div>
+</section>
+
 <!-- 02 · Últimos partidos -->
 <section class="ultimos" id="ultimos">
   <div class="wrap">
     <span class="eyebrow">Últimos partidos</span>
     <h2>Lo que pasó en la arena</h2>
-    <p class="lead">Tres jornadas en la Liga de Equipos, tres plenos. Seguimos sin pedir permiso.</p>
+    <p class="lead">Tres jornadas en el Grupo B, tres plenos. Y después, la copa.</p>
 
     <div class="matches">
       <!-- partido por equipos: cada fila es un juego, primero nuestro marcador. El más reciente primero -->
@@ -398,8 +414,8 @@ footer{background:var(--negro);color:var(--hueso);padding:32px var(--gut) calc(2
   <div class="wrap equipo-grid">
     <div>
       <span class="eyebrow">El equipo</span>
-      <h2>Cuatro cabezas, una arena</h2>
-      <p class="lead">Dos chicas, dos chicos, cero miedo a la arena. Toca una cara.</p>
+      <h2>Cinco cabezas, una copa</h2>
+      <p class="lead">Dos chicas, tres chicos, cero miedo a la arena. Y Kaue, el último fichaje. Toca una cara.</p>
     </div>
 
     <div class="collage" id="collage">
@@ -407,23 +423,27 @@ footer{background:var(--negro);color:var(--hueso);padding:32px var(--gut) calc(2
       <svg class="chispa" style="left:44%;top:2%;--d:0s" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2c2 11 7 16 18 18-11 2-16 7-18 18-2-11-7-16-18-18 11-2 16-7 18-18Z"/></svg>
       <svg class="chispa" style="left:2%;top:46%;width:22px;--d:.8s" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2c2 11 7 16 18 18-11 2-16 7-18 18-2-11-7-16-18-18 11-2 16-7 18-18Z"/></svg>
       <svg class="chispa" style="right:0;top:44%;width:26px;--d:1.6s" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2c2 11 7 16 18 18-11 2-16 7-18 18-2-11-7-16-18-18 11-2 16-7 18-18Z"/></svg>
-      <span class="bolita" style="left:47%;top:50%" aria-hidden="true"></span>
+      <span class="bolita" style="left:74%;top:57%" aria-hidden="true"></span>
       <span class="bolita" style="left:40%;bottom:2%;width:16px" aria-hidden="true"></span>
-      <span class="pegatina-centro" aria-hidden="true">Equipazo</span>
+      <span class="pegatina-centro" style="top:97%;left:60%" aria-hidden="true">Equipazo</span>
 
-      <button class="miembro" type="button" style="left:0;top:4%;width:47%;--r:-6deg;--c:var(--lima);--i:0">
+      <button class="miembro" type="button" style="left:0;top:3%;width:42%;--r:-6deg;--c:var(--lima);--i:0">
         <span class="flota"><img src="img/cara-jorge.webp" alt="" width="480" height="477" loading="lazy"></span>
         <span class="nombre" style="left:4%;bottom:-2%;--nr:-8deg;background:var(--lima)">Jorge</span>
       </button>
-      <button class="miembro" type="button" style="right:0;top:0;width:43%;--r:5deg;--c:var(--pino);--i:1">
+      <button class="miembro" type="button" style="right:0;top:0;width:38%;--r:5deg;--c:var(--pino);--i:1">
         <span class="flota"><img src="img/cara-david.webp" alt="" width="480" height="568" loading="lazy"></span>
         <span class="nombre" style="right:0;bottom:4%;--nr:6deg;background:var(--pino);color:var(--lima)">David</span>
       </button>
-      <button class="miembro" type="button" style="left:6%;top:52%;width:38%;--r:4deg;--c:var(--pino);--i:2">
+      <button class="miembro" type="button" style="left:31%;top:30%;width:35%;--r:-3deg;--c:var(--lima);--i:2">
+        <span class="flota"><img src="img/cara-kaue.webp" alt="" width="480" height="777" loading="lazy"></span>
+        <span class="nombre" style="right:-14%;top:22%;--nr:8deg;background:var(--hueso)">Kaue</span>
+      </button>
+      <button class="miembro" type="button" style="left:2%;top:62%;width:36%;--r:4deg;--c:var(--pino);--i:3">
         <span class="flota"><img src="img/cara-cindy.webp" alt="" width="480" height="699" loading="lazy"></span>
         <span class="nombre" style="left:-6%;bottom:12%;--nr:-5deg;background:var(--lima)">Cindy</span>
       </button>
-      <button class="miembro" type="button" style="right:2%;top:54%;width:46%;--r:-4deg;--c:var(--lima);--i:3">
+      <button class="miembro" type="button" style="right:1%;top:66%;width:43%;--r:-4deg;--c:var(--lima);--i:4">
         <span class="flota"><img src="img/cara-maria.webp" alt="" width="480" height="504" loading="lazy"></span>
         <span class="nombre" style="right:-2%;bottom:-4%;--nr:7deg;background:var(--negro);color:var(--lima)">María</span>
       </button>
@@ -448,28 +468,6 @@ footer{background:var(--negro);color:var(--hueso);padding:32px var(--gut) calc(2
       </article>
     </div>
     <a class="btn btn-negro" href="https://wa.me/34613209732?text=Hola!%20Quiero%20merch%20de%20Bumbum%20Tamtam" target="_blank" rel="noopener">Pedir por WhatsApp</a>
-  </div>
-</section>
-
-<!-- 05 · Próximos partidos -->
-<section class="proximos" id="proximos">
-  <div class="wrap">
-    <span class="eyebrow">Próximos partidos</span>
-    <h2>Apunta la fecha</h2>
-    <p class="lead">Liga de Equipos, Grupo B. Ven a animar: trae agua, crema solar y tu mejor grito.</p>
-
-    <div class="dates" role="tablist" aria-label="Fechas de partidos" id="dates"></div>
-
-    <article class="next-card" id="next-card" role="tabpanel" aria-live="polite">
-      <span class="tag" id="n-tag"></span>
-      <h3 id="n-rival"></h3>
-      <p class="vs" id="n-tipo"></p>
-      <div class="next-meta">
-        <div><small>Hora</small><b id="n-hora"></b></div>
-        <div><small>Dónde</small><b class="txt" id="n-lugar"></b></div>
-      </div>
-      <a class="btn btn-lima" id="n-mapa" href="#" target="_blank" rel="noopener">Cómo llegar</a>
-    </article>
   </div>
 </section>
 
@@ -499,35 +497,7 @@ footer{background:var(--negro);color:var(--hueso);padding:32px var(--gut) calc(2
 </footer>
 
 <script>
-/* ---------- Próximos partidos ---------- */
-// Sin fecha/hora/lugar todavía → se muestra "Por confirmar". mapa: búsqueda en Google Maps.
-const partidos = [
-  { dia:"Sáb·Dom", num:"5-6", mes:"dic", titulo:"Fase final", tipo:"Cuartos de final, hora aproximada. Tres de tres en el Grupo B", hora:"9:00", lugar:"Playa Muchavista", mapa:"Playa Muchavista, El Campello", tag:"Liga de Equipos · 5 y 6 dic" }
-];
-const datesEl = document.getElementById("dates");
 const $ = id => document.getElementById(id);
-const POR_CONFIRMAR = "Por confirmar";
-
-function pick(i){
-  const p = partidos[i];
-  [...datesEl.children].forEach((b,j)=>b.setAttribute("aria-selected", j===i));
-  $("n-tag").textContent = p.tag;
-  $("n-rival").textContent = p.titulo;
-  $("n-tipo").textContent = p.tipo;
-  $("n-hora").textContent = p.hora || POR_CONFIRMAR;
-  $("n-hora").classList.toggle("txt", !p.hora);
-  $("n-lugar").textContent = p.lugar || POR_CONFIRMAR;
-  $("n-mapa").hidden = !p.mapa;
-  if (p.mapa) $("n-mapa").href = "https://www.google.com/maps/search/" + encodeURIComponent(p.mapa);
-}
-partidos.forEach((p,i)=>{
-  const b = document.createElement("button");
-  b.className = "date"; b.type = "button"; b.setAttribute("role","tab");
-  b.innerHTML = `<span>${p.dia}</span><strong>${p.num}</strong><span>${p.mes}</span>`;
-  b.addEventListener("click",()=>pick(i));
-  datesEl.appendChild(b);
-});
-pick(0);
 
 /* ---------- El equipo ---------- */
 // las caras entran al llegar al 80% de la pantalla (se comprueba en cada scroll)
