@@ -131,6 +131,12 @@ h2{font-size:clamp(40px,11vw,76px);font-weight:800;line-height:.92;letter-spacin
 .sets{display:flex;gap:8px;font-family:"Doto",monospace;font-weight:800;font-size:26px;line-height:1}
 .sets span{opacity:.28}
 .sets span.w{opacity:1}
+.team:has(.multi){grid-template-columns:1fr;gap:6px}
+.sets.multi{font-size:20px;gap:12px}
+.sets.multi span{opacity:.4}
+.sets.multi span.w{opacity:1}
+.match.fase{background:var(--lima)}
+.match.fase .badge.win{background:var(--pino);color:var(--lima)}
 .match-foot{margin-top:10px;font-size:13px;opacity:.75}
 
 /* ---------- Sobre nosotros ---------- */
@@ -256,6 +262,7 @@ footer{background:var(--negro);color:var(--hueso);padding:32px var(--gut) calc(2
   .match-top{font-size:14px;margin-bottom:18px}
   .team b{font-size:16px}
   .sets{font-size:34px;gap:10px}
+  .sets.multi{font-size:22px}
   .pisando{width:300px;right:0;bottom:calc(100% + 110px - 18px)}
   .about-grid{grid-template-columns:1.2fr 1fr;align-items:center}
   .products{grid-template-columns:1fr 1fr}
@@ -371,10 +378,33 @@ footer{background:var(--negro);color:var(--hueso);padding:32px var(--gut) calc(2
   <div class="wrap">
     <span class="eyebrow">Últimos partidos</span>
     <h2>Lo que pasó en la arena</h2>
-    <p class="lead">Tres jornadas en el Grupo B, tres plenos. Y después, la copa.</p>
+    <p class="lead">Tres plenos en el Grupo B y una fase final de infarto. Así llegó la copa.</p>
 
     <div class="matches">
       <!-- partido por equipos: cada fila es un juego, primero nuestro marcador. El más reciente primero -->
+      <article class="match fase">
+        <div class="match-top"><span>Fase final · Muchavista</span><span class="badge win">Ganado 2-1</span></div>
+        <p class="match-vs"><b>Final</b></p>
+        <div class="team"><b>Masculino</b><div class="sets multi"><span class="w">6-0</span><span class="w">6-0</span></div></div>
+        <div class="team"><b>Femenino</b><div class="sets multi"><span class="w">6-0</span><span>lesión</span></div></div>
+        <div class="team"><b>Mixto</b><div class="sets multi"><span class="w">6-3</span><span class="w">6-2</span></div></div>
+        <p class="match-foot">María se lesionó en el segundo set del femenino y el mixto cerró la final. ¡Campeones!</p>
+      </article>
+      <article class="match fase">
+        <div class="match-top"><span>Fase final · Muchavista</span><span class="badge win">Ganado 2-1</span></div>
+        <p class="match-vs"><b>Semifinal</b></p>
+        <div class="team"><b>Femenino</b><div class="sets multi"><span>4-6</span><span class="w">6-3</span><span>8-10</span></div></div>
+        <div class="team"><b>Masculino</b><div class="sets multi"><span class="w">7-6</span><span class="w">6-4</span></div></div>
+        <div class="team"><b>Mixto</b><div class="sets multi"><span class="w">6-2</span><span class="w">6-3</span></div></div>
+        <p class="match-foot">Súper tie-break perdido por dos puntos, tie-break 7-5 en el masculino y el mixto decidió.</p>
+      </article>
+      <article class="match fase">
+        <div class="match-top"><span>Fase final · Muchavista</span><span class="badge win">Ganado 2-0</span></div>
+        <p class="match-vs"><b>Cuartos de final</b></p>
+        <div class="team"><b>Femenino</b><div class="sets multi"><span class="w">6-1</span><span class="w">6-2</span></div></div>
+        <div class="team"><b>Masculino</b><div class="sets multi"><span class="w">6-0</span><span class="w">6-3</span></div></div>
+        <p class="match-foot">Sin ceder un set.</p>
+      </article>
       <article class="match">
         <div class="match-top"><span>21 nov</span><span class="badge win">Ganado 4-0</span></div>
         <p class="match-vs"><b>Bumbum Tamtam</b> vs <b>Fantasy</b></p>
