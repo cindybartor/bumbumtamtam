@@ -115,9 +115,14 @@ h2{font-size:clamp(40px,11vw,76px);font-weight:800;line-height:.92;letter-spacin
 @keyframes baja{50%{transform:translateY(4px)}}
 
 /* ---------- Últimos partidos ---------- */
-.ultimos{background:var(--hueso)}
+.ultimos{background:var(--hueso);padding-bottom:190px}
 /* los cards dejan sitio a la derecha para el jugador que pisa la sección de abajo */
-.matches{display:grid;gap:12px;margin-top:28px;width:calc(100% - 150px);align-items:start}
+.matches{display:flex;gap:12px;margin:28px calc(var(--gut) * -1) 0;padding:0 var(--gut) 8px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);align-items:stretch;scrollbar-width:none}
+.matches::-webkit-scrollbar{display:none}
+.matches .match{flex:0 0 80%;scroll-snap-align:start}
+.desliza{margin-top:14px;font-size:14px;font-weight:600;max-width:calc(100% - 170px)}
+.desliza span{display:inline-block;animation:desliza 1.6s ease-in-out infinite}
+@keyframes desliza{50%{transform:translateX(6px)}}
 .match{background:var(--crema);border-radius:var(--r);padding:16px}
 .match-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:13px;margin-bottom:10px}
 .badge{font-size:13px;font-weight:600;padding:6px 14px;border-radius:99px}
@@ -257,7 +262,9 @@ footer{background:var(--negro);color:var(--hueso);padding:32px var(--gut) calc(2
   .bajar .ball-spot{width:64px}
   .ir{width:68px;height:68px}
   .mini-merch{width:190px}
-  .matches{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));width:calc(100% - 340px)}
+  .matches{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));width:calc(100% - 340px);margin:28px 0 0;padding:0;overflow:visible;align-items:start}
+  .desliza{display:none}
+  .ultimos{padding-bottom:110px}
   .match{padding:20px}
   .match-top{font-size:14px;margin-bottom:18px}
   .team b{font-size:16px}
@@ -283,7 +290,7 @@ footer{background:var(--negro);color:var(--hueso);padding:32px var(--gut) calc(2
   .jugadora img{width:auto;height:min(560px,62vh)}
   footer{padding-top:36px;padding-bottom:28px}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sello svg,.bajar svg{animation:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sello svg,.bajar svg,.desliza span{animation:none}}
 </style>
 </head>
 <body>
@@ -433,6 +440,7 @@ footer{background:var(--negro);color:var(--hueso);padding:32px var(--gut) calc(2
         <p class="match-foot">Liga de Equipos · Grupo B<br>Pleno. Ni un juego para ellos.</p>
       </article>
     </div>
+    <p class="desliza">Desliza para ver los 6 partidos <span aria-hidden="true">→</span></p>
   </div>
 </section>
 
